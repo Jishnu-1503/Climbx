@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events - ClimbX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+      }
+
+      /* Navbar - Perfect match with hackathons page */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Notification Bar */
+      .notification-bar {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        padding: 1rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .notification-content {
+        animation: slideNotification 20s linear infinite;
+        white-space: nowrap;
+      }
+      @keyframes slideNotification {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+      .notification-text {
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 0 20px;
+      }
+
+      /* Hero Section */
+      .events-hero {
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Filter Tabs */
+      .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin: 3rem 0;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #e1e5e9;
+        background: white;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+      }
+      .filter-btn.active {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border-color: transparent;
+      }
+
+      /* Events Grid */
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 2.5rem;
+        margin: 4rem 0;
+      }
+      .event-card {
+        background: white;
+        border-radius: 25px;
+        padding: 2.5rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        border-top: 5px solid #003366;
+      }
+      .event-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #003366, #cc0066);
+      }
+      .event-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      }
+      .event-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: white;
+      }
+      .event-category {
+        font-size: 0.95rem;
+        color: #003366;
+        font-weight: 600;
+        padding: 0.4rem 1.2rem;
+        background: rgba(0, 51, 102, 0.1);
+        border-radius: 25px;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+      .event-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+      .event-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #666;
+        font-size: 0.95rem;
+      }
+      .meta-icon {
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.7rem;
+      }
+      .schedule-section {
+        background: rgba(16, 185, 129, 0.1);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+      }
+      .schedule-title {
+        font-weight: 600;
+        color: #10b981;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .register-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e1e5e9;
+      }
+      .register-btn {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 51, 102, 0.3);
+      }
+      .register-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.4);
+      }
+      .spots-left {
+        color: #10b981;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      /* Suggestion Box */
+      .suggestion-section {
+        background: white;
+        border-radius: 25px;
+        padding: 3rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        margin: 5rem 0;
+        text-align: center;
+      }
+      .suggestion-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+      .suggestion-subtitle {
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+      .suggestion-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #333;
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #003366;
+        box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+      }
+      .submit-btn {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 51, 102, 0.3);
+        width: 100%;
+      }
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .events-grid {
+          grid-template-columns: 1fr;
+        }
+        .register-section {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+        .filter-tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+        .nav-menu {
+          gap: 1rem;
+        }
+        .nav-link {
+          font-size: 0.9rem;
+          padding: 0.5rem 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li>
+            <a href="k.html" class="nav-link">My Registrations</a>
+          </li>
+
+          <li><a href="hackathon.html" class="nav-link">Hackathons</a></li>
+          <li><a href="events.html" class="nav-link active">Events</a></li>
+          <li>
+            <a href="opp.html" class="nav-link">Opportunities</a>
+          </li>
+          <li>
+            <a href="profile.html" class="nav-link">Profile</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Notification Bar -->
+    <div class="notification-bar">
+      <div class="notification-content">
+        <div class="notification-text">
+          🚀 CodeBattle Championship - Register by Jan 30 | Spring Boot Workshop
+          Tomorrow 10AM | Valorant Tournament This Weekend | Win ₹25K Cash
+          Prizes!
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="events-hero">
+      <div class="container">
+        <h1 class="hero-title">Campus Events</h1>
+        <p class="hero-subtitle">
+          Competitions, workshops, tech talks and fun activities happening
+          around you
+        </p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="tech">Tech Talks</button>
+        <button class="filter-btn" data-filter="workshop">Workshops</button>
+        <button class="filter-btn" data-filter="games">Games</button>
+        <button class="filter-btn" data-filter="competition">
+          Competitions
+        </button>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="events-grid" id="eventsGrid">
+        <!-- Tech Talk -->
+        <div class="event-card" data-category="tech">
+          <div
+            class="event-badge"
+            style="background: linear-gradient(135deg, #10b981, #059669)"
+          >
+            LIVE NOW
+          </div>
+          <div class="event-category">Tech Talk</div>
+          <h2 class="event-title">Spring Boot Microservices</h2>
+          <div class="event-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-user"></i></div>
+              <span>Zoho Experts</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>2 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <span>Seminar Hall A1</span>
+            </div>
+          </div>
+          <div class="schedule-section">
+            <div class="schedule-title">
+              <i class="fas fa-calendar"></i> Today: 6:00 PM - 8:00 PM
+            </div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">Free Entry</div>
+            <button
+              class="register-btn"
+              onclick="registerEvent('Spring Boot Microservices')"
+            >
+              <i class="fas fa-play-circle"></i> Join Live
+            </button>
+          </div>
+        </div>
+
+        <!-- Workshop -->
+        <div class="event-card" data-category="workshop">
+          <div class="event-category">Workshop</div>
+          <h2 class="event-title">React Native Mobile App Dev</h2>
+          <div class="event-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-user"></i></div>
+              <span>Google Developer Group</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>4 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <span>Lab 204</span>
+            </div>
+          </div>
+          <div class="schedule-section">
+            <div class="schedule-title">
+              <i class="fas fa-calendar"></i> Tomorrow: 10:00 AM - 2:00 PM
+            </div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">12 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerEvent('React Native Workshop')"
+            >
+              <i class="fas fa-calendar-plus"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Competition -->
+        <div class="event-card" data-category="competition">
+          <div
+            class="event-badge"
+            style="background: linear-gradient(135deg, #f59e0b, #d97706)"
+          >
+            HIGH PRIZE
+          </div>
+          <div class="event-category">Coding Competition</div>
+          <h2 class="event-title">CodeBattle Championship</h2>
+          <div class="event-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-user"></i></div>
+              <span>CSE Department</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>3 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <span>Auditorium</span>
+            </div>
+          </div>
+          <div class="schedule-section">
+            <div class="schedule-title">
+              <i class="fas fa-calendar"></i> Jan 30: 2:00 PM - 5:00 PM
+            </div>
+            <div style="color: #dc2626; font-weight: 600; margin-top: 0.5rem">
+              💰 1st: ₹25K | 2nd: ₹15K | 3rd: ₹10K
+            </div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">25 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerEvent('CodeBattle Championship')"
+            >
+              <i class="fas fa-trophy"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Games -->
+        <div class="event-card" data-category="games">
+          <div class="event-category">Gaming Tournament</div>
+          <h2 class="event-title">Valorant Tournament</h2>
+          <div class="event-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-user"></i></div>
+              <span>Gaming Club</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>6 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <span>Cyber Cafe</span>
+            </div>
+          </div>
+          <div class="schedule-section">
+            <div class="schedule-title">
+              <i class="fas fa-calendar"></i> This Weekend: 10:00 AM - 4:00 PM
+            </div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">16 teams left</div>
+            <button
+              class="register-btn"
+              onclick="registerEvent('Valorant Tournament')"
+            >
+              <i class="fas fa-gamepad"></i> Form Team
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggestion Box -->
+    <section class="container">
+      <div class="suggestion-section">
+        <h2 class="suggestion-title">💡 Suggest an Event</h2>
+        <p class="suggestion-subtitle">
+          Have an amazing event idea? Share it with us!
+        </p>
+        <form class="suggestion-form" onsubmit="submitSuggestion(event)">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Your Name</label>
+            <input
+              type="text"
+              id="suggestionName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-tag"></i> Event Category</label>
+            <select id="suggestionCategory" required>
+              <option value="">Select category</option>
+              <option value="tech">Tech Talk</option>
+              <option value="workshop">Workshop</option>
+              <option value="competition">Competition</option>
+              <option value="games">Gaming</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lightbulb"></i> Event Idea</label>
+            <textarea
+              id="suggestionText"
+              rows="4"
+              placeholder="Describe your event idea (e.g., Embedded Systems Workshop, DSA Tournament, etc.)"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Suggestion
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      // Filter functionality
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const filterValue = button.getAttribute("data-filter");
+          document.querySelectorAll(".event-card").forEach((card) => {
+            if (
+              filterValue === "all" ||
+              card.getAttribute("data-category") === filterValue
+            ) {
+              card.style.display = "block";
+              card.style.animation = "fadeIn 0.5s ease";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Register event
+      function registerEvent(eventName) {
+        alert(`🎉 Successfully registered for "${eventName}"!
+
+Check your My Registrations page. Confirmation email sent!`);
+      }
+
+      // Submit suggestion
+      function submitSuggestion(event) {
+        event.preventDefault();
+        const name = document.getElementById("suggestionName").value;
+        const category = document.getElementById("suggestionCategory").value;
+        const text = document.getElementById("suggestionText").value;
+
+        alert(`✅ Thank you ${name}!
+
+Your ${category.toUpperCase()} event suggestion has been submitted successfully.
+We'll review it within 48 hours! 🎉`);
+
+        // Reset form
+        event.target.reset();
+      }
+    </script>
+  </body>
+</html>

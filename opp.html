@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opportunities - Centralized Event & Hackathon Platform</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hero-section {
+        padding-top: 100px;
+        text-align: center;
+        padding-bottom: 3rem;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+      }
+
+      .search-section {
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+
+      .search-bar {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .search-bar:focus {
+        outline: none;
+        border-color: #003366;
+        box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+      }
+
+      .search-bar::placeholder {
+        color: #999;
+      }
+
+      .category-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #e1e5e9;
+        background: white;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.3);
+      }
+
+      .opportunities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .opportunity-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border-top: 4px solid #003366;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .opportunity-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .category-tag {
+        font-size: 0.85rem;
+        color: #003366;
+        font-weight: 600;
+        padding: 0.4rem 1rem;
+        background: rgba(0, 51, 102, 0.1);
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+
+      .card-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #333;
+      }
+
+      .card-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .card-desc {
+        color: #555;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #e1e5e9;
+      }
+
+      .salary-stipend {
+        font-weight: 600;
+        font-size: 1.2rem;
+        background: linear-gradient(45deg, #10b981, #059669);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .action-btn {
+        padding: 0.8rem 1.5rem;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 51, 102, 0.3);
+      }
+
+      .courses-section {
+        margin-top: 5rem;
+        padding: 3rem 0;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .category-tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+        .opportunities-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-meta {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .card-footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li><a href="k.html" class="nav-link">My Registrations</a></li>
+          <li><a href="hackathon.html" class="nav-link">Hackathons</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li>
+            <a href="opportunities.html" class="nav-link active"
+              >Opportunities</a
+            >
+          </li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero with Search -->
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">Find Your Next Opportunity</h1>
+        <p class="hero-subtitle">
+          Discover jobs, internships and skill courses tailored for your CSE
+          skills and hackathon experience
+        </p>
+        <div class="search-section">
+          <input
+            type="text"
+            class="search-bar"
+            placeholder="Search Software Developer, Java Intern, DSA Trainer, Spring Boot..."
+            onkeyup="searchOpportunities()"
+            id="searchInput"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="container">
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="all">
+          All Opportunities
+        </button>
+        <button class="tab-btn" data-category="frontend">
+          Frontend Developer
+        </button>
+        <button class="tab-btn" data-category="backend">
+          Backend Developer
+        </button>
+        <button class="tab-btn" data-category="fullstack">Full Stack</button>
+        <button class="tab-btn" data-category="internship">Internships</button>
+      </div>
+
+      <!-- Opportunities Grid -->
+      <div class="opportunities-grid" id="opportunitiesGrid">
+        <!-- Full Stack Developer -->
+        <div class="opportunity-card" data-category="fullstack">
+          <div class="card-badge">New</div>
+          <div class="category-tag">Full Stack Developer</div>
+          <h3 class="card-title">Spring Boot + React Developer</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-building"></i> Zoho Corp</span>
+            <span><i class="fas fa-map-marker-alt"></i> Chennai</span>
+            <span><i class="fas fa-clock"></i> Full-time</span>
+          </div>
+          <p class="card-desc">
+            Build scalable web apps with Java Spring Boot, MySQL & React.
+            Hackathon experience preferred.
+          </p>
+          <div class="card-footer">
+            <div class="salary-stipend">₹25-35 LPA</div>
+            <a href="#" class="action-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Backend Developer -->
+        <div class="opportunity-card" data-category="backend">
+          <div class="category-tag">Backend Developer</div>
+          <h3 class="card-title">Java Microservices Engineer</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-building"></i> Freshworks</span>
+            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+            <span><i class="fas fa-clock"></i> Full-time</span>
+          </div>
+          <p class="card-desc">
+            Design REST APIs with Spring Boot & Kafka. Strong DSA fundamentals
+            required.
+          </p>
+          <div class="card-footer">
+            <div class="salary-stipend">₹20-28 LPA</div>
+            <a href="#" class="action-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Frontend Developer -->
+        <div class="opportunity-card" data-category="frontend">
+          <div class="category-tag">Frontend Developer</div>
+          <h3 class="card-title">React.js Developer Intern</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-building"></i> Paytm</span>
+            <span><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+            <span><i class="fas fa-clock"></i> 6 months</span>
+          </div>
+          <p class="card-desc">
+            Build responsive UIs with React, TypeScript. Convert Figma to
+            pixel-perfect components.
+          </p>
+          <div class="card-footer">
+            <div class="salary-stipend">₹15K/month</div>
+            <a href="#" class="action-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Internship -->
+        <div class="opportunity-card" data-category="internship">
+          <div class="category-tag">Data Structures</div>
+          <h3 class="card-title">DSA Content Creator Intern</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-building"></i> Coding Ninjas</span>
+            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+            <span><i class="fas fa-clock"></i> Part-time</span>
+          </div>
+          <p class="card-desc">
+            Create C/DSA tutorials for CSE students. Must have hackathon wins &
+            teaching skills.
+          </p>
+          <div class="card-footer">
+            <div class="salary-stipend">₹10K/month</div>
+            <a href="#" class="action-btn">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Enhancement Courses -->
+    <section class="courses-section container">
+      <h2 class="section-title">Skill Enhancement Courses</h2>
+      <div class="opportunities-grid">
+        <div class="opportunity-card">
+          <div class="category-tag">Spring Boot</div>
+          <h3 class="card-title">Master Java Spring Boot APIs</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-play"></i> 8h 30m</span>
+            <span><i class="fas fa-user"></i> Amigoscode</span>
+          </div>
+          <p class="card-desc">
+            Build production-ready REST APIs, deploy to cloud. Perfect for
+            hackathon projects.
+          </p>
+          <div class="card-footer">
+            <a href="#" class="action-btn">Watch Free</a>
+          </div>
+        </div>
+
+        <div class="opportunity-card">
+          <div class="category-tag">DSA</div>
+          <h3 class="card-title">Advanced Data Structures in C</h3>
+          <div class="card-meta">
+            <span><i class="fas fa-play"></i> 15h 20m</span>
+            <span><i class="fas fa-user"></i> takeUforward</span>
+          </div>
+          <p class="card-desc">
+            Master arrays, trees, graphs & DP. Crack coding interviews with 250+
+            problems.
+          </p>
+          <div class="card-footer">
+            <a href="#" class="action-btn">Watch Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Search functionality
+      function searchOpportunities() {
+        const input = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const cards = document.querySelectorAll(".opportunity-card");
+
+        cards.forEach((card) => {
+          const title = card
+            .querySelector(".card-title")
+            .textContent.toLowerCase();
+          const category = card
+            .querySelector(".category-tag")
+            .textContent.toLowerCase();
+          const desc = card
+            .querySelector(".card-desc")
+            .textContent.toLowerCase();
+
+          if (
+            title.includes(input) ||
+            category.includes(input) ||
+            desc.includes(input)
+          ) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      // Category filter
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const category = btn.dataset.category;
+          const cards = document.querySelectorAll(".opportunity-card");
+
+          cards.forEach((card) => {
+            if (category === "all" || card.dataset.category === category) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

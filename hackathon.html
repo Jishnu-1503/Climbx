@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hackathons - ClimbX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+      }
+
+      /* Identical navbar from signup/home pages */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hackathons-hero {
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* FILTER TABS - NEW ADDITION */
+      .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin: 3rem 0;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #e1e5e9;
+        background: white;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border-color: transparent;
+      }
+
+      .hackathons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 2.5rem;
+        margin: 4rem 0;
+      }
+
+      .hackathon-card {
+        background: white;
+        border-radius: 25px;
+        padding: 2.5rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        border-top: 5px solid #003366;
+      }
+
+      .hackathon-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #003366, #cc0066);
+      }
+
+      .hackathon-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      }
+
+      .hackathon-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .hackathon-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .hackathon-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #666;
+        font-size: 0.95rem;
+      }
+
+      .meta-icon {
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.7rem;
+      }
+
+      .hackathon-description {
+        color: #555;
+        margin-bottom: 2rem;
+        line-height: 1.7;
+      }
+
+      .hackathon-rewards {
+        background: rgba(16, 185, 129, 0.1);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+      }
+
+      .rewards-title {
+        font-weight: 600;
+        color: #10b981;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .register-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e1e5e9;
+      }
+
+      .register-btn {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 51, 102, 0.3);
+      }
+
+      .register-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.4);
+      }
+
+      .spots-left {
+        color: #10b981;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .hackathons-grid {
+          grid-template-columns: 1fr;
+        }
+        .register-section {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+        .nav-menu {
+          gap: 1rem;
+        }
+        .nav-link {
+          font-size: 0.9rem;
+          padding: 0.5rem 0.8rem;
+        }
+        .filter-tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Identical navbar matching signup/home pages -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li><a href="k.html" class="nav-link">My Registrations</a></li>
+          <li>
+            <a href="hackathon.html" class="nav-link active">Hackathons</a>
+          </li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="opp.html" class="nav-link">Opportunities</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hackathons-hero">
+      <div class="container">
+        <h1 class="hero-title">Hackathons</h1>
+        <p class="hero-subtitle">
+          Join cutting-edge virtual hackathons from top tech companies. Build,
+          compete, win!
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTER TABS - NEW SECTION -->
+    <section class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">
+          All Branches
+        </button>
+        <button class="filter-btn" data-filter="cse">CSE</button>
+        <button class="filter-btn" data-filter="aiml">AI/ML</button>
+        <button class="filter-btn" data-filter="core">Core</button>
+        <button class="filter-btn" data-filter="aift">AIFT</button>
+        <button class="filter-btn" data-filter="eee">EEE</button>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="hackathons-grid" id="hackathonsGrid">
+        <!-- Hackathon 1 - CSE -->
+        <div class="hackathon-card" data-branch="cse">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #10b981, #059669)"
+          >
+            LIVE
+          </div>
+          <h2 class="hackathon-title">CodeStorm 2026</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>48 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>Zoho Corporation</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>1-4 Members</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Build innovative SaaS products using Zoho Creator. Focus on
+            AI-powered workflow automation for businesses.
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: ₹5,00,000 + Zoho Internship</div>
+            <div>2nd: ₹2,50,000 + Swag</div>
+            <div>3rd: ₹1,00,000 + Certificates</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">45 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('CodeStorm 2026')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Hackathon 2 - AI/ML -->
+        <div class="hackathon-card" data-branch="aiml">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #f59e0b, #d97706)"
+          >
+            UPCOMING
+          </div>
+          <h2 class="hackathon-title">AI Innovate Hack</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>36 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>Microsoft India</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>2-4 Members</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Create AI/ML solutions for social good. Use Azure AI services and
+            compete for Microsoft mentorship.
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: Azure Credits + Internship</div>
+            <div>2nd: ₹3,00,000 Cash Prize</div>
+            <div>3rd: Swag + Mentorship</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">120 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('AI Innovate Hack')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Hackathon 3 - CSE -->
+        <div class="hackathon-card" data-branch="cse">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #8b5cf6, #7c3aed)"
+          >
+            LIVE
+          </div>
+          <h2 class="hackathon-title">Web3 Revolution</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>24 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>Polygon Network</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>1-3 Members</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Build decentralized apps on Polygon. Focus on NFT marketplaces, DeFi
+            protocols, or Web3 gaming.
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: 10 ETH + Bug Bounty</div>
+            <div>2nd: 5 ETH + Swag</div>
+            <div>3rd: 2 ETH + Certificates</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">78 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('Web3 Revolution')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Hackathon 4 - Core -->
+        <div class="hackathon-card" data-branch="core">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #ef4444, #dc2626)"
+          >
+            UPCOMING
+          </div>
+          <h2 class="hackathon-title">CloudQuest 2026</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>72 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>AWS India</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>2-5 Members</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Deploy scalable cloud applications on AWS. Focus on serverless
+            architecture and microservices.
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: $5000 AWS Credits</div>
+            <div>2nd: $2500 Credits</div>
+            <div>3rd: $1000 Credits</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">200 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('CloudQuest 2026')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Hackathon 5 - EEE -->
+        <div class="hackathon-card" data-branch="eee">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #06b6d4, #0891b2)"
+          >
+            LIVE
+          </div>
+          <h2 class="hackathon-title">Mobile Mania</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>30 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>Flutter India</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>1-3 Members</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Build cross-platform mobile apps with Flutter. Focus on real-time
+            features and animations.
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: ₹2,00,000 + Flutter Certs</div>
+            <div>2nd: ₹1,00,000</div>
+            <div>3rd: ₹50,000 + Swag</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">32 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('Mobile Mania')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Hackathon 6 - AIFT -->
+        <div class="hackathon-card" data-branch="aift">
+          <div
+            class="hackathon-badge"
+            style="background: linear-gradient(135deg, #84cc16, #65a30d)"
+          >
+            UPCOMING
+          </div>
+          <h2 class="hackathon-title">Open Source Blitz</h2>
+          <div class="hackathon-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>24 Hours</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-globe"></i></div>
+              <span>Virtual</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-building"></i></div>
+              <span>GitHub India</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>Solo/Team</span>
+            </div>
+          </div>
+          <p class="hackathon-description">
+            Contribute to real open source projects. Fix bugs, add features, get
+            GitHub Stars!
+          </p>
+          <div class="hackathon-rewards">
+            <div class="rewards-title">
+              <i class="fas fa-trophy"></i> Winning Rewards
+            </div>
+            <div>1st: GitHub Swag + Featured</div>
+            <div>2nd: Pro Account 1 Year</div>
+            <div>3rd: Certificates</div>
+          </div>
+          <div class="register-section">
+            <div class="spots-left">150 spots left</div>
+            <button
+              class="register-btn"
+              onclick="registerHackathon('Open Source Blitz')"
+            >
+              <i class="fas fa-rocket"></i> Register Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Filter functionality
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from all buttons
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          // Add active class to clicked button
+          button.classList.add("active");
+
+          // Get filter value
+          const filterValue = button.getAttribute("data-filter");
+
+          // Filter hackathons
+          document.querySelectorAll(".hackathon-card").forEach((card) => {
+            if (
+              filterValue === "all" ||
+              card.getAttribute("data-branch") === filterValue
+            ) {
+              card.style.display = "block";
+              card.style.animation = "fadeIn 0.5s ease";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      function registerHackathon(hackathonName) {
+        alert(
+          `Redirecting to registration form for ${hackathonName}...\n\nTeam formation and profile verification required!`,
+        );
+      }
+    </script>
+  </body>
+</html>

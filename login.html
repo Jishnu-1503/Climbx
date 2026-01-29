@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClimbX - Home</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hero-home {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+      }
+
+      .hero-content {
+        text-align: center;
+        max-width: 900px;
+      }
+
+      .logo {
+        font-size: 4rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .tagline {
+        font-size: 1.5rem;
+        color: #555;
+        margin-bottom: 3rem;
+        font-weight: 300;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .quick-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 4rem 0;
+      }
+
+      .action-btn {
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0, 51, 102, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 2.8rem;
+        }
+        .quick-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+        .nav-menu {
+          gap: 1rem;
+        }
+        .nav-link {
+          font-size: 0.9rem;
+          padding: 0.5rem 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Updated navbar matching login page exactly -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link active">Home</a></li>
+          <li><a href="k.html" class="nav-link">My Registrations</a></li>
+          <li><a href="hackathon.html" class="nav-link">Hackathons</a></li>
+          <li><a href="#" class="nav-link">Events</a></li>
+          <li><a href="opp.html" class="nav-link">Opportunities</a></li>
+          <li>
+            <a href="profile.html" class="nav-link">Profile</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ALL REMAINING CODE UNCHANGED -->
+    <section class="hero-home">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="logo">ClimbX</h1>
+          <p class="tagline">
+            Your Hackathon & Opportunity Gateway - Discover, Register, Dominate
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">+500</div>
+              <div>Hackathons Listed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">12K+</div>
+              <div>Students Connected</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">150+</div>
+              <div>Live Events</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">98%</div>
+              <div>Success Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">200+</div>
+              <div>Skills Enhancement Courses</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">++</div>
+              <div>Others</div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a href="#" class="action-btn">
+              <i class="fas fa-search"></i>Explore Hackathons
+            </a>
+            <a href="#" class="action-btn">
+              <i class="fas fa-search"></i> Events
+            </a>
+            <a href="#" class="action-btn">
+              <i class="fas fa-user"></i> My Hackathons
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

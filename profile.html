@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build Profile - ClimbX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+      }
+
+      /* Navbar - Fixed to match other pages */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .profile-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+      }
+
+      .profile-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        max-width: 1000px;
+        width: 100%;
+      }
+
+      .profile-header {
+        grid-column: 1 / -1;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .profile-title {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .profile-subtitle {
+        font-size: 1.2rem;
+        color: #666;
+      }
+
+      .profile-image-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .profile-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+      }
+
+      .profile-form {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #f8f9ff;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #003366;
+        box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .profile-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.3);
+      }
+
+      .btn-secondary {
+        background: #f8f9ff;
+        color: #666;
+        border: 2px solid #e1e5e9;
+      }
+
+      .btn-secondary:hover {
+        background: #003366;
+        color: white;
+        border-color: #003366;
+      }
+
+      /* Success Animation */
+      .success-animation {
+        position: fixed;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 2rem 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4);
+        text-align: center;
+        z-index: 2000;
+        animation:
+          successSlideIn 0.5s ease-out,
+          successFadeOut 0.5s ease-out 5s forwards;
+        display: none;
+      }
+
+      @keyframes successSlideIn {
+        0% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-30px) scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0) scale(1);
+        }
+      }
+
+      @keyframes successFadeOut {
+        0% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-20px) scale(0.95);
+        }
+      }
+
+      .success-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: bounce 1s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* Profile Preview */
+      .profile-preview {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-top: 2rem;
+        display: none;
+      }
+
+      .preview-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .preview-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .preview-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+      }
+
+      .preview-details dt {
+        font-weight: 600;
+        color: #003366;
+        margin-top: 1rem;
+      }
+
+      .preview-details dd {
+        color: #666;
+        margin-bottom: 1rem;
+      }
+
+      /* Bottom Action Buttons - Updated */
+      .bottom-actions {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 2rem 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      @media (max-width: 768px) {
+        .profile-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .profile-title {
+          font-size: 2.5rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .profile-actions {
+          flex-direction: column;
+        }
+        .bottom-actions {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fixed Navbar matching other pages -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li>
+            <a href="k.html" class="nav-link">My Registrations</a>
+          </li>
+          <li><a href="hackathon.html" class="nav-link">Hackathons</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li>
+            <a href="opp.html" class="nav-link">Opportunities</a>
+          </li>
+          <li>
+            <a href="profile.html" class="nav-link active"> Profile</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Success Animation -->
+    <div class="success-animation" id="successAnimation">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>🎉 Profile Created Successfully!</h2>
+      <p>Your profile is now live and ready to attract opportunities!</p>
+    </div>
+
+    <section class="profile-hero">
+      <div class="container">
+        <div class="profile-container">
+          <div class="profile-header">
+            <h1 class="profile-title">Build Your Profile</h1>
+            <p class="profile-subtitle">
+              Showcase your skills and get matched with amazing opportunities!
+            </p>
+          </div>
+
+          <div class="profile-image-section">
+            <div class="profile-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h3>Upload Profile Picture</h3>
+            <p style="color: #666; margin-top: 0.5rem">
+              Add a professional photo to stand out
+            </p>
+          </div>
+
+          <form class="profile-form" id="profileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="your.email@college.edu"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>College Name *</label>
+                <input
+                  type="text"
+                  id="college"
+                  placeholder="SRM University, Neerukonda"
+                />
+              </div>
+              <div class="form-group">
+                <label>Year of Study *</label>
+                <select id="year" required>
+                  <option value="">Select Year</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Department *</label>
+              <input
+                type="text"
+                id="department"
+                placeholder="Computer Science Engineering"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Skills</label>
+              <textarea
+                id="skills"
+                rows="3"
+                placeholder="Java, C Programming, DSA, Spring Boot, React..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Short Bio / Introduction</label>
+              <textarea
+                id="bio"
+                rows="4"
+                placeholder="Tell us about yourself and your projects... (e.g., Built FridgeForensic for hackathon, passionate about Java & embedded systems)"
+              ></textarea>
+            </div>
+
+            <div class="profile-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="resetForm()"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Profile
+              </button>
+            </div>
+          </form>
+
+          <!-- Profile Preview -->
+          <div class="profile-preview" id="profilePreview">
+            <div class="preview-header">
+              <div class="preview-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <h2 class="preview-name" id="previewName"></h2>
+            </div>
+            <dl class="preview-details">
+              <dt>Email</dt>
+              <dd id="previewEmail"></dd>
+              <dt>College</dt>
+              <dd id="previewCollege"></dd>
+              <dt>Department</dt>
+              <dd id="previewDepartment"></dd>
+              <dt>Skills</dt>
+              <dd id="previewSkills"></dd>
+              <dt>Bio</dt>
+              <dd id="previewBio"></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Updated Bottom Action Buttons with FEEDBACK BUTTON -->
+    <div class="container">
+      <div class="bottom-actions">
+        <button
+          class="btn btn-secondary"
+          onclick="editProfile()"
+          id="editBtn"
+          style="display: none"
+        >
+          <i class="fas fa-edit"></i> Edit Profile
+        </button>
+        <button class="btn btn-secondary" onclick="openSettings()">
+          <i class="fas fa-cog"></i> Settings
+        </button>
+        <button class="btn btn-secondary" onclick="openHelp()">
+          <i class="fas fa-question-circle"></i> Help
+        </button>
+        <button class="btn btn-secondary" onclick="openSupport()">
+          <i class="fas fa-headset"></i> Support
+        </button>
+        <button class="btn btn-secondary" onclick="openFeedback()">
+          <i class="fas fa-comment-dots"
+            ><link rel="stylesheet" href="feedback.html" />Feedback
+          </i>
+        </button>
+        <button class="btn btn-secondary" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Log Out
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let profileSaved = false;
+
+      // Save Profile
+      document
+        .getElementById("profileForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form data
+          const profileData = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            college: document.getElementById("college").value,
+            year: document.getElementById("year").value,
+            department: document.getElementById("department").value,
+            skills: document.getElementById("skills").value,
+            bio: document.getElementById("bio").value,
+            savedAt: new Date().toLocaleString(),
+          };
+
+          // Save to localStorage
+          localStorage.setItem("climbxProfile", JSON.stringify(profileData));
+
+          // Show success animation
+          showSuccessAnimation();
+
+          // Show profile preview
+          showProfilePreview(profileData);
+
+          // Hide form, show edit button
+          document.querySelector(".profile-form").style.display = "none";
+          document.getElementById("editBtn").style.display = "inline-flex";
+          document.getElementById("profilePreview").style.display = "block";
+
+          profileSaved = true;
+        });
+
+      // Success Animation
+      function showSuccessAnimation() {
+        const animation = document.getElementById("successAnimation");
+        animation.style.display = "block";
+
+        setTimeout(() => {
+          animation.style.display = "none";
+        }, 6000);
+      }
+
+      // Show Profile Preview
+      function showProfilePreview(data) {
+        document.getElementById("previewName").textContent = data.fullName;
+        document.getElementById("previewEmail").textContent = data.email;
+        document.getElementById("previewCollege").textContent =
+          data.college + " (" + data.year + " Year)";
+        document.getElementById("previewDepartment").textContent =
+          data.department;
+        document.getElementById("previewSkills").textContent =
+          data.skills || "No skills added";
+        document.getElementById("previewBio").textContent =
+          data.bio || "No bio added";
+      }
+
+      // Edit Profile
+      function editProfile() {
+        document.querySelector(".profile-form").style.display = "block";
+        document.getElementById("profilePreview").style.display = "none";
+        document.getElementById("editBtn").style.display = "none";
+      }
+
+      // Reset Form
+      function resetForm() {
+        document.getElementById("profileForm").reset();
+        document.getElementById("profilePreview").style.display = "none";
+        document.getElementById("editBtn").style.display = "none";
+        document.querySelector(".profile-form").style.display = "block";
+      }
+
+      // Settings
+      function openSettings() {
+        alert(
+          "⚙️ Settings\n\n• Notification Preferences\n• Privacy Settings\n• Account Security\n• Theme Options",
+        );
+      }
+
+      // Help
+      function openHelp() {
+        alert(
+          "❓ Help Center\n\n• Profile Setup Guide\n• Finding Opportunities\n• Hackathon Registration\n• Contact Support\n\n📚 Check our Help Center for detailed guides!",
+        );
+      }
+
+      // Support
+      function openSupport() {
+        alert(
+          "🆘 Support\n\n📞 Phone: 9059140768\n📧 Email: vaniasharon18@gmail.com\n💬 Live Chat Available 24/7\n\nHow can we help you today?",
+        );
+      }
+
+      // FEEDBACK - NEW FUNCTION
+      function openFeedback() {
+        alert(
+          "💬 Feedback\n\n⭐ Rate our platform (1-5 stars)\n✍️ Share your suggestions\n📧 Email: vaniasharon18@gmail.com\n📞 Phone: 9059140768\n\nThank you for helping us improve ClimbX! 🎉",
+        );
+      }
+
+      // Logout
+      function logout() {
+        if (confirm("Are you sure you want to log out?")) {
+          localStorage.removeItem("climbxProfile");
+          alert("👋 Logged out successfully! Redirecting to login...");
+          // Redirect to login page
+          setTimeout(() => {
+            window.location.href = "home.html";
+          }, 1500);
+        }
+      }
+
+      // Change Password Modal (like login/signup style)
+      function changePassword() {
+        const passwordModal = `
+          <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000; display: flex; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 2.5rem; border-radius: 20px; max-width: 400px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+              <h3 style="color: #003366; margin-bottom: 1.5rem; font-size: 1.5rem;">Change Password</h3>
+              <div style="margin-bottom: 1rem;">
+                <input id="newPassword" type="password" placeholder="New Password" style="width: 100%; padding: 1rem; border: 2px solid #e1e5e9; border-radius: 12px; font-size: 1rem;" required>
+              </div>
+              <div style="margin-bottom: 1.5rem;">
+                <input id="confirmPassword" type="password" placeholder="Confirm New Password" style="width: 100%; padding: 1rem; 2px solid #e1e5e9; border-radius: 12px; font-size: 1rem;" required>
+              </div>
+              <div style="display: flex; gap: 1rem;">
+                <button onclick="closePasswordModal()" style="flex: 1; padding: 1rem; background: #f8f9ff; color: #666; border: 2px solid #e1e5e9; border-radius: 12px; cursor: pointer;">Cancel</button>
+                <button onclick="saveNewPassword()" style="flex: 1; padding: 1rem; background: linear-gradient(135deg, #003366, #cc0066); color: white; border: none; border-radius: 12px; cursor: pointer;">Update Password</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML("beforeend", passwordModal);
+      }
+
+      function closePasswordModal() {
+        document.querySelector("#passwordModal")?.remove();
+      }
+
+      function saveNewPassword() {
+        const newPass = document.getElementById("newPassword").value;
+        const confirmPass = document.getElementById("confirmPassword").value;
+
+        if (newPass === confirmPass && newPass.length >= 6) {
+          alert("✅ Password updated successfully!");
+          closePasswordModal();
+        } else {
+          alert("❌ Passwords do not match or too short!");
+        }
+      }
+
+      // Load saved profile on page load
+      window.addEventListener("load", function () {
+        const savedProfile = localStorage.getItem("climbxProfile");
+        if (savedProfile) {
+          const profileData = JSON.parse(savedProfile);
+          showProfilePreview(profileData);
+          document.querySelector(".profile-form").style.display = "none";
+          document.getElementById("editBtn").style.display = "inline-flex";
+          document.getElementById("profilePreview").style.display = "block";
+          profileSaved = true;
+        }
+      });
+    </script>
+  </body>
+</html>

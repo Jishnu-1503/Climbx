@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=devicuue-width, initial-scale=1.0" />
+    <title>ClimbX - Where talent meets oppurtunity</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .hero {
+        min-height: 100vh;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23003366" stop-opacity="0.05"/><stop offset="100%" stop-color="%23cc0066" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23a)"><animate attributeName="r" values="80;120;80" dur="4s" repeatCount="indefinite"/></circle></svg>');
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-content {
+        text-align: center;
+        color: #333;
+        max-width: 900px;
+        animation: slideUp 1s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 30px rgba(0, 51, 102, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+        color: #555;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+      }
+
+      .feature-card {
+        background: rgba(102, 126, 234, 0.08);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #003366, #cc0066);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 51, 102, 0.15);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: #003366;
+        margin-bottom: 1rem;
+      }
+
+      .auth-section {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 3rem;
+        max-width: 500px;
+        margin: 4rem auto;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        animation: bounceIn 1s ease-out 0.5s both;
+        border: 1px solid rgba(0, 51, 102, 0.1);
+      }
+
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .auth-tabs {
+        display: flex;
+        margin-bottom: 2rem;
+        border-radius: 50px;
+        background: #f8f9ff;
+        overflow: hidden;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 1rem 2rem;
+        background: none;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #555;
+      }
+
+      .tab.active {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9ff;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #fafbfc;
+        box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+      }
+
+      .cta-button {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 1rem;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px #fefbfd;
+      }
+
+      .forgot-password {
+        text-align: right;
+   
+        margin-top: 0.5rem;
+      }
+
+      .forgot-password a {
+        color: #003366;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .forgot-password a:hover {
+        color: #cc0066;
+        text-decoration: underline;
+      }
+
+      .divider {
+        text-align: center;
+        margin: 2rem 0;
+        color: #666;
+        position: relative;
+      }
+
+      .divider::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e1e5e9;
+      }
+
+      .divider span {
+        background: white;
+        padding: 0 2rem;
+      }
+
+      .tech-stack {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .tech-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #fafbfc;
+        font-weight: 500;
+      }
+
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 2.5rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .auth-section {
+          margin: 2rem 20px;
+          padding: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="logo">ClimbX</h1>
+          <p class="hero-subtitle">Where talent meets opportunity</p>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-search"></i></div>
+              <h3>Instant Search</h3>
+              <p>
+                Find events by keywords, city ("Tirupati"), or skills needed. No
+                more scattered WhatsApp groups!
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+              <h3>One-Click Registration</h3>
+              <p>Join hackathons without endless forms. Register in seconds.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <h3>Student Profiles</h3>
+              <p>
+                Showcase your Java/C projects like FridgeForensic. Get matched
+                to opportunities.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-bullhorn"></i></div>
+              <h3>Live Updates</h3>
+              <p>Capacity counters and organizer announcements in real-time.</p>
+            </div>
+          </div>
+
+          <div class="auth-section" id="authSection">
+            <div class="auth-tabs">
+              <button class="tab active" onclick="switchTab('login')">
+                Login
+              </button>
+              <button class="tab" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+              <div class="form-group"> 
+                <input type="email" placeholder="Email or Username" required />
+              </div>
+              <div class="form-group">
+                <input type="password" placeholder="Enter Password" required />
+              </div>
+              <div class="forgot-password">
+                <a
+                  href="#"
+                  onclick="alert('Password reset link sent to your email!')"
+                  >Forgot Password?</a
+                >
+              </div>
+              <button class="cta-button"><li><a href="login.html"style="color:white ">Login to ClimbX</a></li></button>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form" style="display: none">
+              <div class="form-group">
+                <input type="text" placeholder="Full Name" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Email" required />
+              </div>
+              <div class="form-group">
+                <input
+                  type="password"
+                  placeholder="Crreate a Password"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <input
+                  type="password"
+                  placeholder="Re-Enter Password"
+                  required
+                />
+              </div>
+              <button class="cta-button"><li><a href="signup.html"style="color: white">Join ClimbX Now</a></li></button>
+            </div>
+
+            <div class="tech-stack">
+              <div class="tech-item">
+                <i class="fab fa"></i> Hackathons
+              </div>
+              <div class="tech-item"><i class="fas fa"></i> Events</div>
+              <div class="tech-item">
+                <i class="fab fa"></i> Job Oppurtunities
+              </div>
+              <div class="tech-item">
+                <i class="fab fa"></i> Internships
+              </div>
+            </div>
+          </div>
+
+          <p style="margin-top: 2rem; opacity: 0.8; color: #666">
+            " Connecting Indian students with opputunities "
+          </p>
+          <p style="margin-top: 2rem; opacity: 0.8; color: #666">
+            contact : 9059140768</p>
+            <p style="margin-top: 2rem; opacity: 0.8; color: #666"></p>
+             e-mail : vaniasharon18@gmail.com
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function switchTab(tab) {
+        const tabs = document.querySelectorAll(".tab");
+        const forms = document.querySelectorAll(".auth-form");
+
+        tabs.forEach((t) => t.classList.remove("active"));
+        forms.forEach((f) => (f.style.display = "none"));
+
+        event.target.classList.add("active");
+
+        if (tab === "login") {
+          document.getElementById("loginForm").style.display = "block";
+        } else {
+          document.getElementById("signupForm").style.display = "block";
+        }
+      }
+
+      // Form interactions
+      document.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("focus", function () {
+          this.parentElement.style.transform = "scale(1.02)";
+        });
+        input.addEventListener("blur", function () {
+          this.parentElement.style.transform = "scale(1)";
+        });
+      });
+    </script>
+  </body>
+</html>

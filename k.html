@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Registrations - ClimbX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+      .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #003366;
+        background: rgba(0, 51, 102, 0.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .hero-section {
+        padding-top: 100px;
+        text-align: center;
+        padding-bottom: 3rem;
+      }
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+      .stat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+      .stat-number {
+        font-size: 2.8rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #003366, #cc0066);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      .registrations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+      .registration-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        border-top: 4px solid #003366;
+      }
+      .status-badge {
+        position: absolute;
+        top: 1.2rem;
+        right: 1.2rem;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .status-live {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+      }
+      .status-upcoming {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+      }
+      .status-completed {
+        background: linear-gradient(135deg, #6b7280, #4b5563);
+        color: white;
+      }
+      .hackathon-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+      .registration-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #666;
+        font-size: 0.9rem;
+      }
+      .meta-icon {
+        width: 18px;
+        height: 18px;
+        background: linear-gradient(135deg, #003366, #cc0066);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.65rem;
+      }
+      .team-section {
+        background: rgba(0, 51, 102, 0.03);
+        padding: 1.2rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+      }
+      .team-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: #003366;
+        margin-bottom: 0.8rem;
+      }
+      .team-members {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .member-tag {
+        background: rgba(0, 51, 102, 0.08);
+        padding: 0.25rem 0.7rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        color: #003366;
+      }
+      .captain {
+        background: linear-gradient(135deg, #003366, #cc0066) !important;
+        color: white !important;
+      }
+      .card-actions {
+        display: flex;
+        gap: 0.8rem;
+        justify-content: flex-end;
+      }
+      .btn {
+        padding: 0.7rem 1.4rem;
+        border: none;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+      }
+      .btn-secondary {
+        background: #f8f9ff;
+        color: #666;
+        border: 2px solid #e1e5e9;
+      }
+
+      /* MODAL STYLES */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 10000;
+        backdrop-filter: blur(10px);
+      }
+      .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw;
+        max-width: 1000px;
+        max-height: 90vh;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 25px 100px rgba(0, 0, 0, 0.3);
+      }
+      .modal-header {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+      }
+      .close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+      .modal-tabs {
+        display: flex;
+        background: #f8f9ff;
+        border-bottom: 1px solid #e1e5e9;
+        overflow-x: auto;
+      }
+      .modal-tab {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        background: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #666;
+        white-space: nowrap;
+        min-width: 100px;
+      }
+      .modal-tab.active {
+        background: linear-gradient(135deg, #003366, #cc0066);
+        color: white;
+      }
+      .modal-body {
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 2rem;
+      }
+      .modal-section {
+        display: none;
+      }
+      .modal-section.active {
+        display: block;
+      }
+      .content-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .content-card {
+        background: #f8f9ff;
+        padding: 1.5rem;
+        border-radius: 15px;
+        border-left: 4px solid #003366;
+      }
+      .table-responsive {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      th,
+      td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #e1e5e9;
+      }
+      th {
+        background: #003366;
+        color: white;
+        font-weight: 600;
+      }
+      .chart-container {
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .pie-chart {
+        width: 200px;
+        height: 200px;
+        background: conic-gradient(
+          #003366 0deg 126deg,
+          #cc0066 126deg 198deg,
+          #10b981 198deg 306deg,
+          #f59e0b 306deg 360deg
+        );
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        position: relative;
+      }
+      .pie-chart::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        background: white;
+        border-radius: 50%;
+      }
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 3px;
+      }
+      .progress-bar {
+        background: #e1e5e9;
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #10b981, #059669);
+        transition: width 0.3s ease;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+        .stats-row {
+          grid-template-columns: 1fr;
+        }
+        .registrations-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-actions {
+          flex-direction: column;
+        }
+        .modal-content {
+          width: 95vw;
+          margin: 1rem;
+        }
+        .modal-tabs {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">ClimbX</div>
+        <ul class="nav-menu">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li><a href="k.html" class="nav-link active">My Registrations</a></li>
+          <li><a href="hackathon.html" class="nav-link">Hackathons</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="opp.html" class="nav-link">Opportunities</a></li>
+
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">My Registrations</h1>
+        <p class="hero-subtitle">
+          Track your hackathon progress, teams, and upcoming events
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <p>Live Hackathons</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <p>Upcoming Events</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12</div>
+          <p>Total Registrations</p>
+        </div>
+      </div>
+
+      <!-- Registrations -->
+      <div class="registrations-grid">
+        <!-- LIVE HACKATHON WITH DETAILS BUTTON -->
+        <div class="registration-card">
+          <div class="status-badge status-live">🔴 LIVE</div>
+          <h2 class="hackathon-title">CodeStorm 2026</h2>
+
+          <div class="registration-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-clock"></i></div>
+              <span>32/48 Hours Left</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-laptop"></i></div>
+              <span>Virtual - Day 2</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-trophy"></i></div>
+              <span>Rank #15/200</span>
+            </div>
+          </div>
+
+          <div class="team-section">
+            <div class="team-header">
+              <i class="fas fa-users"></i> Team FridgeForensic
+            </div>
+            <div class="team-members">
+              <span class="member-tag captain">You (Captain)</span>
+              <span class="member-tag">Ravi K</span>
+              <span class="member-tag">Priya S</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-secondary" onclick="openHackathonDetails()">
+              <i class="fas fa-info-circle"></i> Details
+            </button>
+            <button class="btn btn-primary">
+              <i class="fas fa-upload"></i> Submit Project
+            </button>
+          </div>
+        </div>
+
+        <!-- UPCOMING -->
+        <div class="registration-card">
+          <div class="status-badge status-upcoming">🟡 UPCOMING</div>
+          <h2 class="hackathon-title">AI Innovate Hack</h2>
+          <div class="registration-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-calendar"></i></div>
+              <span>Jan 31</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-users"></i></div>
+              <span>Team Ready</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary">Prepare</button>
+          </div>
+        </div>
+
+        <!-- COMPLETED -->
+        <div class="registration-card">
+          <div class="status-badge status-completed">✅ COMPLETED</div>
+          <h2 class="hackathon-title">Web3 Revolution</h2>
+          <div class="registration-meta">
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-medal"></i></div>
+              <span>12th Place</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon"><i class="fas fa-certificate"></i></div>
+              <span>Certificate Earned</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-secondary">Download Certificate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS MODAL -->
+    <div class="modal-overlay" id="hackathonModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button class="close-btn" onclick="closeHackathonDetails()">×</button>
+          <h2><i class="fas fa-rocket"></i> CodeStorm 2026</h2>
+          <p><strong>LIVE</strong> • Day 2 • 32/48 Hours • Rank #15/200</p>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="schedule">
+            📅 Schedule
+          </button>
+          <button class="modal-tab" data-tab="problems">🎯 Problem</button>
+          <button class="modal-tab" data-tab="score">📊 My Score</button>
+          <button class="modal-tab" data-tab="winners">🏆 Winners</button>
+          <button class="modal-tab" data-tab="rules">📋 Rules</button>
+          <button class="modal-tab" data-tab="venue">📍 Venue</button>
+          <button class="modal-tab" data-tab="queries">💬 Queries</button>
+          <button class="modal-tab" data-tab="seating">🪑 Seating</button>
+          <button class="modal-tab" data-tab="ideas">💡 Ideas</button>
+          <button class="modal-tab" data-tab="analysis">📈 Analysis</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- SCHEDULE -->
+          <div class="modal-section active" id="schedule">
+            <div class="content-grid">
+              <div class="content-card">
+                <h3>📋 Day 1 - Jan 28 (Completed)</h3>
+                <p>
+                  <strong>10:00 AM:</strong> Inauguration & Team Formation ✓
+                </p>
+                <p><strong>11:00 AM:</strong> Problem Statement Release ✓</p>
+                <p><strong>12:00 PM:</strong> Coding Begins ✓</p>
+              </div>
+              <div class="content-card">
+                <h3>🔴 Day 2 - Jan 29 (LIVE)</h3>
+                <p><strong>09:00 AM:</strong> Mid-point Check-in ✓</p>
+                <p><strong>02:00 PM:</strong> Live Mentorship (In 1hr)</p>
+                <p><strong>08:00 PM:</strong> Submission Deadline</p>
+              </div>
+              <div class="content-card">
+                <h3>📅 Day 3 - Jan 30</h3>
+                <p><strong>10:00 AM:</strong> Final Submissions Due</p>
+                <p><strong>02:00 PM:</strong> Judging & Results</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROBLEM STATEMENT -->
+          <div class="modal-section" id="problems">
+            <div class="content-card">
+              <h3>🏢 Smart Fridge Inventory Manager</h3>
+              <p>
+                <strong>Challenge:</strong> Build AI-powered fridge that tracks
+                inventory, suggests recipes based on ingredients, auto-orders
+                groceries.
+              </p>
+              <p>
+                <strong>Mandatory Tech:</strong> Zoho Creator APIs + React + ML
+                Model
+              </p>
+              <p>
+                <strong>Judging Criteria:</strong> Innovation(30%) • Tech(40%) •
+                UI/UX(20%) • Demo(10%)
+              </p>
+            </div>
+          </div>
+
+          <!-- MY SCORE -->
+          <div class="modal-section" id="score">
+            <div class="content-card">
+              <h3>📊 Current Score: 245/500</h3>
+              <div style="font-size: 2.5rem; color: #10b981; font-weight: 700">
+                49%
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 49%"></div>
+              </div>
+              <p>
+                <strong>Breakdown:</strong><br />
+                Code Quality: 85/100 | Features: 70/150 | UI/UX: 60/150 |
+                Innovation: 30/100
+              </p>
+            </div>
+          </div>
+
+          <!-- WINNERS -->
+          <div class="modal-section" id="winners">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Team</th>
+                    <th>Score</th>
+                    <th>Project</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>🥇 1</td>
+                    <td>Quantum Coders</td>
+                    <td>485/500</td>
+                    <td>AI Nutritionist</td>
+                  </tr>
+                  <tr>
+                    <td>🥈 2</td>
+                    <td>ByteBusters</td>
+                    <td>462/500</td>
+                    <td>Smart Pantry Pro</td>
+                  </tr>
+                  <tr>
+                    <td>🥉 3</td>
+                    <td>Fridge Ninjas</td>
+                    <td>438/500</td>
+                    <td>GroceryGenius</td>
+                  </tr>
+                  <tr>
+                    <td>15</td>
+                    <td><strong>FridgeForensic</strong></td>
+                    <td><strong>245/500</strong></td>
+                    <td><strong>Your Team</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RULES -->
+          <div class="modal-section" id="rules">
+            <div class="content-card">
+              <h3>📋 Rules & Regulations</h3>
+              <ul style="line-height: 1.8">
+                <li>48 hours total coding time from start</li>
+                <li>Maximum 4 members per team</li>
+                <li><strong>Zoho Creator APIs mandatory</strong></li>
+                <li>No external datasets or pre-trained models</li>
+                <li>GitHub repo submission required</li>
+                <li>Plagiarism check will disqualify teams</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- VENUE -->
+          <div class="modal-section" id="venue">
+            <div class="content-card">
+              <h3>📍 Virtual Venue Links</h3>
+              <p>
+                <strong>🎥 Live Stream:</strong>
+                <a href="#" style="color: #003366">zoho.com/codestorm-live</a>
+              </p>
+              <p><strong>💬 Team Slack:</strong> #team-fridgeforensic</p>
+              <p>
+                <strong>📁 GitHub:</strong> github.com/climbx/fridgeforensic
+              </p>
+              <p><strong>🤖 Mentorship Bot:</strong> @ZohoMentor</p>
+            </div>
+          </div>
+
+          <!-- QUERIES -->
+          <div class="modal-section" id="queries">
+            <div class="content-card">
+              <h3>💬 Team Queries (2/5)</h3>
+              <div
+                style="
+                  margin: 1rem 0;
+                  padding: 1rem;
+                  background: #f0f9ff;
+                  border-radius: 10px;
+                  border-left: 4px solid #10b981;
+                "
+              >
+                <strong>Ravi K:</strong> "Can we use external ML models?"<br />
+                <span style="color: #10b981"
+                  >✅ TensorFlow.js only allowed</span
+                >
+              </div>
+              <div
+                style="
+                  margin: 1rem 0;
+                  padding: 1rem;
+                  background: #fef3c7;
+                  border-radius: 10px;
+                  border-left: 4px solid #f59e0b;
+                "
+              >
+                <strong>Priya S:</strong> "Recipe API integration details?"<br />
+                <span style="color: #f59e0b">⏳ Pending response</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEATING -->
+          <div class="modal-section" id="seating">
+            <div class="content-card">
+              <h3>🪑 Virtual Team Desks</h3>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                  gap: 1rem;
+                  margin: 1rem 0;
+                "
+              >
+                <div
+                  style="
+                    background: linear-gradient(135deg, #003366, #cc0066);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    text-align: center;
+                  "
+                >
+                  <strong>Desk 1</strong><br />👑 You (Captain)
+                </div>
+                <div
+                  style="
+                    background: #e1f5fe;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    text-align: center;
+                  "
+                >
+                  <strong>Desk 2</strong><br />Ravi K
+                </div>
+                <div
+                  style="
+                    background: #e1f5fe;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    text-align: center;
+                  "
+                >
+                  <strong>Desk 3</strong><br />Priya S
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- IDEAS -->
+          <div class="modal-section" id="ideas">
+            <div class="content-card">
+              <h3>💡 Submit Feature Idea</h3>
+              <textarea
+                placeholder="e.g., Voice-activated grocery ordering, Nutrition tracking..."
+                style="
+                  width: 100%;
+                  padding: 1rem;
+                  border: 2px solid #e1e5e9;
+                  border-radius: 12px;
+                  resize: vertical;
+                  min-height: 100px;
+                  font-family: inherit;
+                "
+              ></textarea>
+              <button
+                style="
+                  margin-top: 1rem;
+                  background: #10b981;
+                  color: white;
+                  border: none;
+                  padding: 0.8rem 2rem;
+                  border-radius: 25px;
+                  cursor: pointer;
+                  font-weight: 500;
+                "
+              >
+                Submit Idea
+              </button>
+            </div>
+          </div>
+
+          <!-- ANALYSIS -->
+          <div class="modal-section" id="analysis">
+            <div class="content-grid">
+              <div class="content-card">
+                <h3>📊 Academic Year Distribution</h3>
+                <div class="chart-container">
+                  <div class="pie-chart"></div>
+                  <div class="legend">
+                    <div class="legend-item">
+                      <div
+                        class="legend-color"
+                        style="background: #003366"
+                      ></div>
+                      1st Year (35%)
+                    </div>
+                    <div class="legend-item">
+                      <div
+                        class="legend-color"
+                        style="background: #cc0066"
+                      ></div>
+                      2nd Year (20%)
+                    </div>
+                    <div class="legend-item">
+                      <div
+                        class="legend-color"
+                        style="background: #10b981"
+                      ></div>
+                      3rd Year (30%)
+                    </div>
+                    <div class="legend-item">
+                      <div
+                        class="legend-color"
+                        style="background: #f59e0b"
+                      ></div>
+                      4th Year (15%)
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="content-card">
+                <h3>🏛️ Branch-wise Participation</h3>
+                <p style="text-align: center; font-size: 1.1rem">
+                  CSE: 45% | AI/ML: 25% | Core: 15% | EEE: 10% | Others: 5%
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULLY WORKING JAVASCRIPT -->
+    <script>
+      function openHackathonDetails() {
+        document.getElementById("hackathonModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeHackathonDetails() {
+        document.getElementById("hackathonModal").style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      // Tab functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".modal-tab");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            // Remove active class from all tabs and sections
+            tabs.forEach((t) => t.classList.remove("active"));
+            document
+              .querySelectorAll(".modal-section")
+              .forEach((s) => s.classList.remove("active"));
+
+            // Add active class to clicked tab
+            this.classList.add("active");
+
+            // Show corresponding section
+            const targetSection = document.getElementById(this.dataset.tab);
+            if (targetSection) {
+              targetSection.classList.add("active");
+            }
+          });
+        });
+
+        // Close modal when clicking overlay
+        document
+          .getElementById("hackathonModal")
+          .addEventListener("click", function (e) {
+            if (e.target === this) {
+              closeHackathonDetails();
+            }
+          });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeHackathonDetails();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
